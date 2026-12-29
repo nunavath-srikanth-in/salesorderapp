@@ -26,6 +26,7 @@
                     <Column><Text text="Price" /></Column>
                     <Column><Text text="Stock" /></Column>
                     <Column><Text text="Status" /></Column>
+                    <Column><Text text="Actions" /></Column>
                 </columns>
                 <items>
                     <ColumnListItem type="Navigation" press=".onItemPress">
@@ -36,6 +37,7 @@
                             <Text text="{UnitsInStock}" />
                             <ObjectStatus text="{path: 'UnitsInStock', formatter: '.formatter.stockStatus'}"
                                 state="{path: 'UnitsInStock', formatter: '.formatter.stockState'}" />
+                                <Button icon="sap-icon://edit" press=".onEdit" />
                         </cells>
                     </ColumnListItem>
                 </items>

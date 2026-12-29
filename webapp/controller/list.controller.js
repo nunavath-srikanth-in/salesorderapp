@@ -56,6 +56,52 @@ sap.ui.define([
         onCancelCreate() {
             this._oDialog.close();
         },
+        async onEdit(oEvent) {
+    const oProduct = oEvent.getSource().getBindingContext().getObject();
+    this._sEditPath = oEvent.getSource().getBindingContext().getPath();
+
+    this.getView().setModel(new JSONModel({ ...oProduct }), "dialog");
+
+    this._oEditDialog ??= await Fragment.load({
+        id: this.getView().getId(),
+        name: "com.srikanth.salesorderapp.view.EditProduct",
+        controller: this
+    });
+    this.getView().addDependent(this._oEditDialog);
+    this._oEditDialog.open();
+},
+
+onCancelEdit() {
+    this._oEditDialog.close();
+},
+onSaveEdit() {
+    const oData = this.getView().getModel("dialog").getData();
+    if (!oData.ProductName) {
+        MessageBox.error("Product Name mandatory");
+        return;
+    }
+
+    const oPayload = {
+        ProductName: oData.ProductName,
+        UnitPrice: (parseFloat(oData.UnitPrice) || 0).toFixed(2),
+        UnitsInStock: parseInt(oData.UnitsInStock) || 0,
+        QuantityPerUnit: oData.QuantityPerUnit
+    };
+
+    const oModel = this.getView().getModel();
+    oModel.setUseBatch(false);
+
+    oModel.update(this._sEditPath, oPayload, {
+        success: () => {
+            MessageToast.show("Product updated");
+            this._oEditDialog.close();
+        },
+        error: (oError) => {
+            console.log(oError);
+            MessageBox.error(oError.responseText || oError.message || "Update failed");
+        }
+    });
+},
 
        onSaveCreate() {
     const oData = this.getView().getModel("dialog").getData();
