@@ -1,35 +1,46 @@
-## Application Details
-|               |
-| ------------- |
-|**Generation Date and Time**<br>Tue Dec 29 2026 01:13:56 GMT+0530 (India Standard Time)|
-|**App Generator**<br>SAP Fiori Application Generator|
-|**App Generator Version**<br>1.34.0|
-|**Generation Platform**<br>CLI|
-|**Template Used**<br>Basic|
-|**Service Type**<br>None|
-|**Service URL**<br>N/A|
-|**Module Name**<br>salesorderapp|
-|**Application Title**<br>Sales Order App|
-|**Namespace**<br>com.srikanth|
-|**UI5 Theme**<br>sap_horizon|
-|**UI5 Version**<br>1.154.1|
-|**Enable TypeScript**<br>False|
-|**Add Eslint configuration**<br>True, see https://www.npmjs.com/package/@sap-ux/eslint-plugin-fiori-tools#rules for the eslint rules.|
+# SAP UI5 Product Catalog App
 
-## salesorderapp
+A Product Catalog application built with SAP UI5, connected to the Northwind OData V2 service. Mock data support is included so create operations can be tested locally.
 
-An SAP Fiori application.
+## Features
 
-### Starting the generated app
+- Product list with name, category, price, units in stock and supplier
+- Search products by name
+- Filter products by stock status: In Stock, Low Stock, Out of Stock
+- Sort products by price
+- Stock status shown with color coding
+- Create a new product using mock data
+- Fiori Launchpad preview with SAP shell header
 
--   This app has been generated using the SAP Fiori tools - App Generator, as part of the SAP Fiori tools suite.  To launch the generated application, run the following from the generated application root folder:
+## Technologies
 
+- SAP UI5
+- OData V2 (Northwind service)
+- SAP Fiori Tools
+- Mock Server
+
+## How to Run
+
+Install dependencies:
+
+```bash
+npm install
 ```
-    npm start
+
+Run with Northwind data:
+
+```bash
+npm start
 ```
 
-#### Pre-requisites:
+Run with mock data (Create works here):
 
-1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
+```bash
+npm run start-mock
+```
 
+Run Fiori Launchpad preview:
 
+```bash
+npm run start-local
+```
