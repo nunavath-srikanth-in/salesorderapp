@@ -1,0 +1,37 @@
+<mvc:View controllerName="com.srikanth.salesorderapp.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+    <Page id="detailPage" title="Product Details" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button text="Edit" icon="sap-icon://edit" press=".onEdit" />
+            <Button text="Delete" type="Reject" icon="sap-icon://delete" press=".onDelete" />
+        </headerContent>
+        <content>
+            <ObjectHeader title="{ProductName}" number="{path: 'UnitPrice', formatter: '.formatter.price'}">
+                <attributes>
+                    <ObjectAttribute title="Product ID" text="{ProductID}" />
+                    <ObjectAttribute title="Quantity Per Unit" text="{QuantityPerUnit}" />
+                </attributes>
+                <statuses>
+                    <ObjectStatus text="{path: 'UnitsInStock', formatter: '.formatter.stockStatus'}"
+                        state="{path: 'UnitsInStock', formatter: '.formatter.stockState'}" />
+                </statuses>
+            </ObjectHeader>
+            <f:SimpleForm editable="false" layout="ResponsiveGridLayout" title="General Information">
+                <Label text="Product Name" />
+                <Text text="{ProductName}" />
+                <Label text="Unit Price" />
+                <Text text="{path: 'UnitPrice', formatter: '.formatter.price'}" />
+                <Label text="Units In Stock" />
+                <Text text="{UnitsInStock}" />
+                <Label text="Units On Order" />
+                <Text text="{UnitsOnOrder}" />
+                <Label text="Reorder Level" />
+                <Text text="{ReorderLevel}" />
+                <Label text="Discontinued" />
+                <Text text="{Discontinued}" />
+            </f:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

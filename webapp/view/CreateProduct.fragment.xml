@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="productDialog" title="Create Product">
+        <content>
+        <Label text="Category" />
+<Select width="100%" selectedKey="{path: 'dialog>/CategoryID', type: 'sap.ui.model.type.Integer'}"
+        items="{/Categories}">
+    <core:Item key="{CategoryID}" text="{CategoryName}" />
+</Select>
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
+    labelSpanL="4" labelSpanM="4" columnsL="1" columnsM="1">
+                <Label text="Product Name" required="true" />
+                <Input value="{dialog>/ProductName}" />
+                <Label text="Unit Price" />
+                <Input type="Number" value="{dialog>/UnitPrice}" />
+                <Label text="Units In Stock" />
+                <Input type="Number" value="{dialog>/UnitsInStock}" />
+                <Label text="Quantity Per Unit" />
+                <Input value="{dialog>/QuantityPerUnit}" />
+                <Label text="Units On Order" />
+<Input type="Number" value="{dialog>/UnitsOnOrder}" />
+<Label text="Reorder Level" />
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveCreate" />
+        </beginButton>
+        <endButton>
+<Input type="Number" value="{dialog>/ReorderLevel}" />
+            <Button text="Cancel" press=".onCancelCreate" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

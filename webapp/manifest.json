@@ -1,0 +1,73 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "com.srikanth.salesorderapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.1" },
+    "title": "Product Catalog",
+    "description": "Product Catalog Application",
+    "resources": "resources.json",
+    "dataSources": {
+      "mainService": {
+    "uri": "/V2/Northwind/Northwind.svc/",
+    "type": "OData",
+    "settings": {
+        "annotations": [],
+        "localUri": "localService/metadata.xml"
+    }
+}
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.1",
+      "libs": { "sap.m": {}, "sap.ui.core": {}, "sap.ui.layout": {} }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "com.srikanth.salesorderapp.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": { "defaultBindingMode": "TwoWay", "defaultCountMode": "Inline" }
+      }
+    },
+    "resources": { "css": [{ "uri": "css/style.css" }] },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.srikanth.salesorderapp.view",
+        "async": true,
+        "viewPath": "com.srikanth.salesorderapp.view"
+      },
+      "routes": [
+        { "name": "Routelist", "pattern": ":?query:", "target": ["Targetlist"] },
+        { "name": "RouteDetail", "pattern": "Products/{ProductID}", "target": ["TargetDetail"] }
+      ],
+      "targets": {
+        "Targetlist": { "id": "list", "name": "list" },
+        "TargetDetail": { "id": "Detail", "name": "Detail" }
+      }
+    },
+    "rootView": {
+      "viewName": "com.srikanth.salesorderapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

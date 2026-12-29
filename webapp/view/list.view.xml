@@ -1,0 +1,45 @@
+<mvc:View controllerName="com.srikanth.salesorderapp.controller.list"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="Product Catalog">
+        <subHeader>
+            <Toolbar>
+                <SearchField placeholder="Search product..." liveChange=".onSearch" width="40%" />
+                <Select id="stockFilter" change=".onFilterStock">
+                    <items>
+                        <core:Item key="all" text="All Stock" />
+                        <core:Item key="in" text="In Stock" />
+                        <core:Item key="out" text="Out of Stock" />
+                    </items>
+                </Select>
+                <ToolbarSpacer />
+                <Button text="Sort by Price" icon="sap-icon://sort" press=".onSort" />
+                <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreate" />
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table id="productTable" items="{/Products}" growing="true" growingThreshold="20">
+                <columns>
+                    <Column><Text text="Product ID" /></Column>
+                    <Column><Text text="Product Name" /></Column>
+                    <Column><Text text="Price" /></Column>
+                    <Column><Text text="Stock" /></Column>
+                    <Column><Text text="Status" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press=".onItemPress">
+                        <cells>
+                            <Text text="{ProductID}" />
+                            <Text text="{ProductName}" />
+                            <Text text="{path: 'UnitPrice', formatter: '.formatter.price'}" />
+                            <Text text="{UnitsInStock}" />
+                            <ObjectStatus text="{path: 'UnitsInStock', formatter: '.formatter.stockStatus'}"
+                                state="{path: 'UnitsInStock', formatter: '.formatter.stockState'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
