@@ -80,6 +80,7 @@ onSaveEdit() {
         MessageBox.error("Product Name mandatory");
         return;
     }
+    
 
     const oPayload = {
         ProductName: oData.ProductName,
@@ -99,6 +100,27 @@ onSaveEdit() {
         error: (oError) => {
             console.log(oError);
             MessageBox.error(oError.responseText || oError.message || "Update failed");
+        }
+    });
+},
+onDelete(oEvent) {
+    const oContext = oEvent.getSource().getBindingContext();
+    const sName = oContext.getProperty("ProductName");
+
+    MessageBox.confirm("Delete " + sName + "?", {
+        onClose: (sAction) => {
+            if (sAction !== MessageBox.Action.OK) {
+                return;
+            }
+            const oModel = this.getView().getModel();
+            oModel.setUseBatch(false);
+            oModel.remove(oContext.getPath(), {
+                success: () => MessageToast.show("Product deleted"),
+                error: (oError) => {
+                    console.log(oError);
+                    MessageBox.error(oError.responseText || oError.message || "Delete failed");
+                }
+            });
         }
     });
 },

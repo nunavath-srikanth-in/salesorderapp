@@ -37,7 +37,10 @@
                             <Text text="{UnitsInStock}" />
                             <ObjectStatus text="{path: 'UnitsInStock', formatter: '.formatter.stockStatus'}"
                                 state="{path: 'UnitsInStock', formatter: '.formatter.stockState'}" />
-                                <Button icon="sap-icon://edit" press=".onEdit" />
+                                <HBox>
+    <Button icon="sap-icon://edit" press=".onEdit" />
+    <Button icon="sap-icon://delete" type="Reject" press=".onDelete" />
+</HBox>
                         </cells>
                     </ColumnListItem>
                 </items>
