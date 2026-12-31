@@ -13,7 +13,6 @@ A Product Catalog application built with SAP UI5, connected to the Northwind ODa
 - Create a new product using a fragment dialog
 - Edit an existing product using a fragment dialog
 - Delete a product with confirmation
-- Fiori Launchpad preview with SAP shell header
 
 ## Technologies
 
