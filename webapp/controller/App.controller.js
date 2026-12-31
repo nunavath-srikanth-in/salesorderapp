@@ -3,7 +3,7 @@ sap.ui.define([
 ], (BaseController) => {
   "use strict";
 
-  return BaseController.extend("com.srikanth.salesorderapp.controller.App", {
+  return BaseController.extend("com.srikanth.productcatalog.controller.App", {
       onInit() {
       }
   });

@@ -1,4 +1,4 @@
-<mvc:View controllerName="com.srikanth.salesorderapp.controller.Detail"
+<mvc:View controllerName="com.srikanth.productcatalog.controller.Detail"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:f="sap.ui.layout.form">

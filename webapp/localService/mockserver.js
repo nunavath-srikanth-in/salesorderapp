@@ -8,7 +8,7 @@ sap.ui.define([
                 rootUri: "/V2/Northwind/Northwind.svc/"
             });
             MockServer.config({ autoRespond: true, autoRespondAfter: 500 });
-            const sPath = sap.ui.require.toUrl("com/srikanth/salesorderapp/localService");
+            const sPath = sap.ui.require.toUrl("com/srikanth/productcatalog/localService");
             oMockServer.simulate(sPath + "/metadata.xml", {
                 sMockdataBaseUrl: sPath + "/mockdata",
                 bGenerateMissingMockData: true

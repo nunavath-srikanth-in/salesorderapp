@@ -1,5 +1,5 @@
 sap.ui.define([
-	"com/srikanth/salesorderapp/test/unit/controller/list.controller"
+	"com/srikanth/productcatalog/test/unit/controller/list.controller"
 ], function () {
 	"use strict";
 });

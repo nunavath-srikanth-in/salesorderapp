@@ -1,11 +1,11 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-    "com/srikanth/salesorderapp/model/models",
-    "com/srikanth/salesorderapp/localService/mockserver"
+    "com/srikanth/productcatalog/model/models",
+    "com/srikanth/productcatalog/localService/mockserver"
 ], (UIComponent, models, mockserver) => {
     "use strict";
 
-    return UIComponent.extend("com.srikanth.salesorderapp.Component", {
+    return UIComponent.extend("com.srikanth.productcatalog.Component", {
         metadata: {
             manifest: "json",
             interfaces: [

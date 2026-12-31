@@ -11,7 +11,7 @@ sap.ui.define([
 ], (Controller, Filter, FilterOperator, Sorter, JSONModel, Fragment, MessageToast, MessageBox, formatter) => {
     "use strict";
 
-    return Controller.extend("com.srikanth.salesorderapp.controller.list", {
+    return Controller.extend("com.srikanth.productcatalog.controller.list", {
         formatter: formatter,
         _bSortDescending: false,
 
@@ -46,7 +46,7 @@ sap.ui.define([
 
             this._oDialog ??= await Fragment.load({
                 id: this.getView().getId(),
-                name: "com.srikanth.salesorderapp.view.CreateProduct",
+                name: "com.srikanth.productcatalog.view.CreateProduct",
                 controller: this
             });
             this.getView().addDependent(this._oDialog);
@@ -64,7 +64,7 @@ sap.ui.define([
 
     this._oEditDialog ??= await Fragment.load({
         id: this.getView().getId(),
-        name: "com.srikanth.salesorderapp.view.EditProduct",
+        name: "com.srikanth.productcatalog.view.EditProduct",
         controller: this
     });
     this.getView().addDependent(this._oEditDialog);

@@ -1,7 +1,7 @@
 /*global QUnit*/
 
 sap.ui.define([
-	"com/srikanth/salesorderapp/controller/list.controller"
+	"com/srikanth/productcatalog/controller/list.controller"
 ], function (Controller) {
 	"use strict";
 

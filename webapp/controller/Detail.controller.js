@@ -7,7 +7,7 @@ sap.ui.define([
 ], (Controller, Fragment, MessageToast, MessageBox, formatter) => {
     "use strict";
 
-    return Controller.extend("com.srikanth.salesorderapp.controller.Detail", {
+    return Controller.extend("com.srikanth.productcatalog.controller.Detail", {
         formatter: formatter,
 
         onInit() {
@@ -28,7 +28,7 @@ sap.ui.define([
         async onEdit() {
             this._oEditDialog ??= await Fragment.load({
                 id: this.getView().getId(),
-                name: "com.srikanth.salesorderapp.view.EditProduct",
+                name: "com.srikanth.productcatalog.view.EditProduct",
                 controller: this
             });
             this.getView().addDependent(this._oEditDialog);

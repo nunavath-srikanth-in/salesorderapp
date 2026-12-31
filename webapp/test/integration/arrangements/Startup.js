@@ -14,7 +14,7 @@ sap.ui.define([
 			// start the app UI component
 			this.iStartMyUIComponent({
 				componentConfig: {
-					name: "com.srikanth.salesorderapp",
+					name: "com.srikanth.productcatalog",
 					async: true
 				},
 				hash: oOptions.hash,

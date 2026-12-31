@@ -1,7 +1,7 @@
 {
   "_version": "1.90.0",
   "sap.app": {
-    "id": "com.srikanth.salesorderapp",
+    "id": "com.srikanth.productcatalog",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": { "version": "0.0.1" },
@@ -33,7 +33,7 @@
     "models": {
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
-        "settings": { "bundleName": "com.srikanth.salesorderapp.i18n.i18n" }
+        "settings": { "bundleName": "com.srikanth.productcatalog.i18n.i18n" }
       },
       "": {
         "dataSource": "mainService",
@@ -50,9 +50,9 @@
         "transition": "slide",
         "type": "View",
         "viewType": "XML",
-        "path": "com.srikanth.salesorderapp.view",
+        "path": "com.srikanth.productcatalog.view",
         "async": true,
-        "viewPath": "com.srikanth.salesorderapp.view"
+        "viewPath": "com.srikanth.productcatalog.view"
       },
       "routes": [
         { "name": "Routelist", "pattern": ":?query:", "target": ["Targetlist"] },
@@ -64,7 +64,7 @@
       }
     },
     "rootView": {
-      "viewName": "com.srikanth.salesorderapp.view.App",
+      "viewName": "com.srikanth.productcatalog.view.App",
       "type": "XML",
       "id": "App",
       "async": true
