@@ -1,7 +1,7 @@
 # SAP UI5 Product Catalog App
 
 A Product Catalog application built with SAP UI5, connected to the Northwind OData V2 service. Mock data support is included so create, edit and delete operations can be tested locally.
-
+![Product Catalog](Screenshot.png)
 ## Features
 
 - Product list with name, category, price, units in stock and supplier
