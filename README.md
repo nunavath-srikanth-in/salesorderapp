@@ -16,7 +16,7 @@ A Product Catalog application built with SAP UI5, connected to the Northwind ODa
 
 ## Technologies
 
-- SAP UI5s
+- SAP UI5
 - JavaScript and XML Views
 - OData V2 (Northwind service)
 - MVC and Data Binding
